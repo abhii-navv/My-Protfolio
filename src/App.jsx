@@ -266,12 +266,6 @@ function ResumePage({ onOpenResume }) {
                 <div className="tl-date">2024 — Present · Amrita Vishwa Vidyapeetham</div>
                 <div className="tl-desc">Captured and edited photographs and videos for major college events, workshops, and technical fests. Collaborated with design and media teams to produce promotional content for social media platforms.</div>
               </div></div>
-              <div className="tl-item"><div className="tl-dot" /><div className="tl-body">
-                <h4>Anokha'26 — Annual TechFest</h4>
-                <div className="tl-sub">WMD Member · Photographer & Videographer</div>
-                <div className="tl-date">Dec 2025 — Jan 2026 · Amrita Vishwa Vidyapeetham</div>
-                <div className="tl-desc">Captured and edited photographs and videos for the annual technical festival. Produced promotional content for social media and event documentation.</div>
-              </div></div>
             </div>
           </div>
           <div className="r-block">
