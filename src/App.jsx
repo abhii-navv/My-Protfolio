@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import StaggeredMenu from './StaggeredMenu';
-import DomeGallery from './DomeGallery';
+import DriftWall from './DriftWall';
 import './App.css';
 
 const PHOTO_IMAGES = [
@@ -82,7 +82,10 @@ function HomePage({ onNav }) {
             <p className="home-eyebrow">Pasumarthy</p>
             <h1 className="home-name">Abhinav</h1>
           </div>
-          <div className="home-role-pill">Full Stack Developer &nbsp;/&nbsp; Photographer</div>
+          <div className="home-role-pill">
+            <span className="home-status-dot"></span>
+            Full Stack Developer &nbsp;/&nbsp; Photographer
+          </div>
         </div>
         <div className="home-socials">
           <a href="https://www.linkedin.com/in/pasumarthy-abhinav-8695ba34a" className="home-icon-btn" target="_blank" rel="noreferrer" title="LinkedIn"><LinkedInIcon /></a>
@@ -420,25 +423,37 @@ function PhotographyPage() {
         <p>Over time, I developed a strong interest in wildlife photography. Capturing animals in their natural surroundings taught me patience, timing, and observation, making photography more meaningful to me.</p>
         <p>For me, photography is about capturing real moments and telling stories through simple, authentic frames.</p>
       </div>
-      <div className="dome-intro">
-        <span className="dome-intro-icon">🌐</span>
-        A collection of my photography work presented in an immersive 3D dome experience. Drag to explore and click on images to view.
+      <div className="drift-intro">
+        <span className="drift-intro-icon">📷</span>
+        An interactive 3D drifting wall showcasing my wildlife and event photography. Hover or move your pointer to steer dynamic tilt, depth, and inspect frames.
       </div>
-      <div className="dome-wrap">
-        <DomeGallery
-          images={PHOTO_IMAGES}
-          overlayBlurColor="#0c0b09"
-          fit={0.7}
-          minRadius={500}
-          segments={28
-
-          }
-          dragDampening={2}
+      <div className="drift-wrap">
+        <DriftWall
+          items={PHOTO_IMAGES.map((img, i) => ({
+            image: img.src,
+            title: img.alt || `Capture ${i + 1}`,
+            href: 'https://drive.google.com/drive/folders/1zMKn07x8b_krINH8TdqWUSSPiz75TIPP?usp=sharing'
+          }))}
+          columns={5}
+          tileWidth={220}
+          tileHeight={144}
+          gap={18}
+          tilt={16}
+          turn={-14}
+          perspective={1200}
+          depth={120}
+          speed={40}
+          direction="up"
+          variance={0.45}
+          parallax={0.6}
+          lift={64}
+          fade={0.65}
+          dim={0.6}
+          overlayColor="#080E0D"
+          radius={14}
+          roll={0}
+          pauseOnHover={false}
           grayscale={false}
-          imageBorderRadius="14px"
-          openedImageBorderRadius="14px"
-          openedImageWidth="320px"
-          openedImageHeight="420px"
         />
       </div>
       <div className="drive-bar">
@@ -524,7 +539,7 @@ function ContactPage() {
 }
 
 // ── Sidebar ──────────────────────────────────────────────────
-function Sidebar({ onNav, onOpenResume }) {
+function Sidebar({ onOpenResume }) {
   return (
     <aside>
       <img src="assets/images/logo.png" alt="Abhii" className="side-logo" />
@@ -574,8 +589,6 @@ export default function App() {
     }, 320);
   }, [displayPage]);
 
-  const menuCloseRef = React.useRef(null);
-
   // Intercept StaggeredMenu item clicks for SPA navigation
   React.useEffect(() => {
     const handler = (e) => {
@@ -623,10 +636,10 @@ export default function App() {
       <StaggeredMenu
         isFixed
         position="right"
-        colors={['#2a1f0e', '#8B6F47']}
-        accentColor="#c9a96e"
-        menuButtonColor="#e9e9e9"
-        openMenuButtonColor="#111"
+        colors={['#080E0D', '#0F1E1D', '#17645F']}
+        accentColor="#FF6845"
+        menuButtonColor="#F3EEE8"
+        openMenuButtonColor="#F3EEE8"
         changeMenuColorOnOpen
         logoUrl="assets/images/logo.png"
         items={PAGES.map(p => ({
@@ -650,7 +663,7 @@ export default function App() {
 
       {/* SHELL */}
       <div className={`shell${isHome ? ' shell--home' : ''}`}>
-        {!isHome && <Sidebar onNav={goTo} onOpenResume={() => setResumeOpen(true)} />}
+        {!isHome && <Sidebar onOpenResume={() => setResumeOpen(true)} />}
 
         {/* MOBILE PROFILE TRIGGER — only on non-home pages */}
         {!isHome && (
